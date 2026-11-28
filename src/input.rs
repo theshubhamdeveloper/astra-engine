@@ -203,6 +203,10 @@ impl Input {
         self.current_state.keys_repeated.contains(&keycode)
     }
 
+    pub fn is_key_pressed_or_repeated(&self, keycode: KeyCode) -> bool {
+        self.is_key_pressed(keycode) || self.is_key_repeated(keycode)
+    }
+
     pub fn is_mouse_down(&self, button: MouseButton) -> bool {
         self.current_state.mouse_buttons_down.contains(&button)
     }
@@ -278,6 +282,7 @@ mod tests {
         assert!(input.is_key_down(KeyCode::KeyA));
         assert!(input.is_key_pressed(KeyCode::KeyA));
         assert!(!input.is_key_repeated(KeyCode::KeyA));
+        assert!(input.is_key_pressed_or_repeated(KeyCode::KeyA));
 
         input.begin_frame();
         assert!(!input.is_key_pressed(KeyCode::KeyA));
@@ -286,8 +291,10 @@ mod tests {
             repeat: true,
         });
         assert!(input.is_key_repeated(KeyCode::KeyA));
+        assert!(input.is_key_pressed_or_repeated(KeyCode::KeyA));
 
         input.begin_frame();
+        assert!(!input.is_key_pressed_or_repeated(KeyCode::KeyA));
         input.update(&InputEvent::KeyReleased { key: KeyCode::KeyA });
         assert!(input.is_key_released(KeyCode::KeyA));
     }
