@@ -55,6 +55,10 @@ struct DrawRange {
 }
 
 impl Renderer {
+    pub fn size(&self) -> Vec2 {
+        Vec2::new(self.config.width as f32, self.config.height as f32)
+    }
+
     pub async fn new(
         window: Arc<Window>,
         texture_manager: Arc<Mutex<ResourceManager<GpuTexture>>>,

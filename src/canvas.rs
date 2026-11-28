@@ -2,6 +2,7 @@ use crate::draw_command::DrawCommand;
 use crate::renderer::Renderer;
 use crate::text::textbuffer::TextLayout;
 use crate::{paint::Paint, shapes::Rect, transform::Transform};
+use glam::Vec2;
 use std::sync::{Arc, Mutex};
 
 pub struct Canvas {
@@ -11,6 +12,10 @@ pub struct Canvas {
 impl Canvas {
     pub fn new(renderer: Arc<Mutex<Renderer>>) -> Self {
         Self { renderer }
+    }
+
+    pub fn size(&self) -> Vec2 {
+        self.renderer.lock().unwrap().size()
     }
 
     pub fn draw_rect(&mut self, rect: &Rect, transform: &Transform, paint: &Paint) {

@@ -35,7 +35,10 @@ pub use transform::Transform;
 use anyhow::Context;
 use winit::event_loop::{ControlFlow, EventLoop};
 
+pub use glam;
 pub use winit::window;
+pub use winit::dpi;
+pub use winit::keyboard;
 
 pub fn run_application(mut application: Application) -> anyhow::Result<()> {
     let event_loop = EventLoop::new().context("creating winit event loop")?;

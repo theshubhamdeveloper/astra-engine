@@ -42,33 +42,14 @@
     </cargoProject>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bb3f9a5c-a890-44e0-9a9f-4dac30c6bf13" name="Changes" comment="feat: add color conversions">
+    <list default="true" id="bb3f9a5c-a890-44e0-9a9f-4dac30c6bf13" name="Changes" comment="feat: add is_key_pressed_or_repeated">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Cargo.toml" beforeDir="false" afterPath="$PROJECT_DIR$/Cargo.toml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/engine/application.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/application.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/engine/batch.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/batch.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/engine/buffer.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/buffer.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/engine/camera.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/camera.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/engine/canvas.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/canvas.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/engine/color.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/color.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/engine/draw_command.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/draw_command.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/engine/input.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/input.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/engine/mod.rs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/engine/paint.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/paint.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/engine/render_pipeline.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/render_pipeline.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/engine/renderer.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/renderer.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/engine/resource_manager.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/resource_manager.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/engine/shapes.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/shapes.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/engine/text/font.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/text/font.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/engine/text/mod.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/text/mod.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/engine/text/textbuffer.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/text/textbuffer.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/engine/texture.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/texture.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/engine/texture_atlas.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/texture_atlas.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/engine/time.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/time.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/engine/transform.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/transform.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/engine/vertex.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/vertex.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/lib.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/examples/code-editor/src/main.rs" beforeDir="false" afterPath="$PROJECT_DIR$/examples/code-editor/src/main.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/canvas.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/canvas.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/lib.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/lib.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/renderer.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/renderer.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/text/font.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/text/font.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/text/textbuffer.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/text/textbuffer.rs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -81,7 +62,7 @@
   <component name="EmbeddingIndexingInfo">
     <option name="cachedIndexableFilesCount" value="7402" />
   </component>
-  <component name="ExecutionTargetManager" SELECTED_TARGET="RsBuildProfile:dev" />
+  <component name="ExecutionTargetManager" SELECTED_TARGET="RsBuildProfile:release" />
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
@@ -124,61 +105,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.570837265656918E-229" />
-      <entry key="MS500" value="1.7347074320230706E-46" />
-      <entry key="S2" value="3.636543183000969E-12" />
-      <entry key="S5" value="2.915515872419344E-5" />
-      <entry key="S10" value="0.008928444640965217" />
-      <entry key="S30" value="1.1990746765281435" />
-      <entry key="S60" value="5.461878969939729" />
-      <entry key="M2" value="14.90780161317185" />
-      <entry key="M5" value="46.892393201929636" />
-      <entry key="M10" value="104.17604344010317" />
-      <entry key="M15" value="157.88209903110473" />
-      <entry key="M30" value="295.10347427270796" />
-      <entry key="H1" value="487.23547303031734" />
-      <entry key="H2" value="694.9156825741576" />
-      <entry key="H4" value="929.795801393506" />
-      <entry key="D1" value="2260.6578531372515" />
-      <entry key="W1" value="7030.720936710073" />
+      <entry key="MS100" value="1.0000051392882419" />
+      <entry key="MS500" value="1.0875347700554503" />
+      <entry key="S2" value="1.5439326754646596" />
+      <entry key="S5" value="1.7838231035415446" />
+      <entry key="S10" value="1.885402912317586" />
+      <entry key="S30" value="2.0821734199526487" />
+      <entry key="S60" value="2.8782433174928013" />
+      <entry key="M2" value="4.479920072213899" />
+      <entry key="M5" value="6.672580665656637" />
+      <entry key="M10" value="8.375612016000312" />
+      <entry key="M15" value="9.71438328427061" />
+      <entry key="M30" value="12.637915729964242" />
+      <entry key="H1" value="23.54531609570722" />
+      <entry key="H2" value="115.89697072974116" />
+      <entry key="H4" value="428.5371242942268" />
+      <entry key="D1" value="2297.81158780589" />
+      <entry key="W1" value="7396.182288952389" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0000000000000175" />
-      <entry key="S5" value="1.0000037632797878" />
-      <entry key="S10" value="1.0026493242709886" />
-      <entry key="S30" value="1.2622078600498288" />
-      <entry key="S60" value="2.049414396791871" />
-      <entry key="M2" value="4.555067163423171" />
-      <entry key="M5" value="15.190700006753916" />
-      <entry key="M10" value="29.362347174908646" />
-      <entry key="M15" value="38.96084452091282" />
-      <entry key="M30" value="57.69711086749134" />
-      <entry key="H1" value="80.69084592936937" />
-      <entry key="H2" value="104.81541853591953" />
-      <entry key="H4" value="131.7633091310502" />
-      <entry key="D1" value="382.11236426316685" />
-      <entry key="W1" value="1592.7280749623053" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="2.2601174591139926E-138" />
+      <entry key="S60" value="2.9628182234758247E-69" />
+      <entry key="M2" value="1.0846117861463581E-34" />
+      <entry key="M5" value="5.956078067210644E-14" />
+      <entry key="M10" value="4.880301170979797E-7" />
+      <entry key="M15" value="9.842224249690556E-5" />
+      <entry key="M30" value="0.02149025414756189" />
+      <entry key="H1" value="0.7504858144569064" />
+      <entry key="H2" value="9.723024055100193" />
+      <entry key="H4" value="42.70165694072059" />
+      <entry key="D1" value="329.3759605633881" />
+      <entry key="W1" value="1571.7569298400977" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.0010040174088438152" />
-      <entry key="MS500" value="0.25139014509961705" />
-      <entry key="S2" value="0.7080877191103386" />
-      <entry key="S5" value="0.8710639213663521" />
-      <entry key="S10" value="0.9444219642614187" />
-      <entry key="S30" value="2.4224813340128275" />
-      <entry key="S60" value="7.462873564216364" />
-      <entry key="M2" value="19.39399914644935" />
-      <entry key="M5" value="61.98456817817323" />
-      <entry key="M10" value="133.44180760092223" />
-      <entry key="M15" value="196.75632942937003" />
-      <entry key="M30" value="352.7340013201115" />
-      <entry key="H1" value="567.8778123345752" />
-      <entry key="H2" value="799.698448639588" />
-      <entry key="H4" value="1061.5370143838647" />
-      <entry key="D1" value="2642.7571089977137" />
-      <entry key="W1" value="8623.441292484198" />
+      <entry key="MS100" value="0.05516914482359425" />
+      <entry key="MS500" value="0.6062655201374348" />
+      <entry key="S2" value="1.3284307215301736" />
+      <entry key="S5" value="1.6787935334798412" />
+      <entry key="S10" value="1.8288826395567317" />
+      <entry key="S30" value="2.0613668895503716" />
+      <entry key="S60" value="2.8640322832361638" />
+      <entry key="M2" value="4.4687653615813065" />
+      <entry key="M5" value="6.665868557072041" />
+      <entry key="M10" value="8.37155022402698" />
+      <entry key="M15" value="9.711499352925513" />
+      <entry key="M30" value="12.657655272354617" />
+      <entry key="H1" value="24.29431739164924" />
+      <entry key="H2" value="125.61628631328668" />
+      <entry key="H4" value="471.23126127310485" />
+      <entry key="D1" value="2627.176337262267" />
+      <entry key="W1" value="8967.931616263993" />
     </decayedShown>
   </component>
   <component name="ProjectApplicationVersion">
@@ -283,7 +264,7 @@
       </method>
     </configuration>
     <configuration name="Run code-editor" type="CargoCommandRunConfiguration" factoryName="Cargo Command" temporary="true">
-      <option name="buildProfileId" value="dev" />
+      <option name="buildProfileId" value="release" />
       <option name="command" value="run --package code-editor --bin code-editor" />
       <option name="workingDirectory" value="file://$PROJECT_DIR$/examples/code-editor" />
       <envs />
@@ -770,9 +751,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="feat(shaders): add text shader" />
-    <MESSAGE value="feat(core): add basic operators in Handle" />
-    <MESSAGE value="feat(core): add index 0 as Dummy and Invalid" />
     <MESSAGE value="refactor(graphics): renderer to support dynamic mesh batching&#10;&#10;Add support for dynamic meshes,shader, and a more flexible batching system.&#10;&#10;Changes:&#10;- Add mesh to the resource manager&#10;- Introduce generic batch structures supporting any vertex types&#10;- Add VertexLayout struct&#10;- Add vertex layouts in meshes&#10;- Restructure vertex layout&#10;- Add text vertex support" />
     <MESSAGE value="feat(assets): add JetbrainsMono font for default font" />
     <MESSAGE value="feat(assets): add JetbrainsMono font as default" />
@@ -795,7 +773,10 @@
     <MESSAGE value="feat: add basic camera behavior" />
     <MESSAGE value="feat: add font atlas texture sync" />
     <MESSAGE value="feat: add color conversions" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: add color conversions" />
+    <MESSAGE value="refactor: first step to lib" />
+    <MESSAGE value="feat: example project" />
+    <MESSAGE value="feat: add is_key_pressed_or_repeated" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: add is_key_pressed_or_repeated" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

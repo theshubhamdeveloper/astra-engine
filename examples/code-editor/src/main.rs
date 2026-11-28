@@ -1,11 +1,11 @@
+use astra_engine::dpi::LogicalSize;
 use astra_engine::glam::{Vec2, vec2};
+use astra_engine::keyboard::KeyCode;
 use astra_engine::text::font::Font;
 use astra_engine::text::textbuffer::TextBuffer;
 use astra_engine::window::WindowAttributes;
 use astra_engine::{Application, Canvas, Color, Input, Paint, Rect, Transform, run_application};
 use std::sync::{Arc, Mutex};
-use winit::dpi::LogicalSize;
-use winit::keyboard::KeyCode;
 
 const DISPLAY_SCALE: f32 = 2.0;
 const TEXT_SIZE_SCALE: f32 = 1.25;
@@ -177,7 +177,7 @@ impl CodeEditor {
     fn syntax_color(line: &str) -> Vec<(String, Color)> {
         const KEYWORDS: [&str; 14] = [
             "use", "fn", "let", "mut", "for", "in", "match", "pub", "struct", "impl", "if", "else",
-            "return", "const"
+            "return", "const",
         ];
         let mut segments = Vec::new();
         let mut start = 0;
