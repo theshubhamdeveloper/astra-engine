@@ -1,3 +1,4 @@
+use crate::engine::Color;
 use crate::engine::texture_atlas::TextureAtlas;
 use crate::{
     engine::batch::Batch,
@@ -320,7 +321,7 @@ impl Renderer {
                     self.push_quad(
                         points,
                         [[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]],
-                        paint.color.as_array(),
+                        paint.color.to_linear_srgb(),
                         paint.texture_id.unwrap_or(self.dummy_texture),
                         paint.texture_id.is_some(),
                     );
@@ -365,7 +366,7 @@ impl Renderer {
                                 uv_max,
                                 [uv_min[0], uv_max[1]],
                             ],
-                            layout.color.unwrap_or(paint.color).as_array(),
+                            layout.color.unwrap_or(paint.color).to_linear_srgb(),
                             texture,
                             true,
                         );
@@ -405,7 +406,7 @@ impl Renderer {
         &mut self,
         positions: [Vec2; 4],
         tex_coords: [[f32; 2]; 4],
-        color: [u8; 4],
+        color: [f32; 4],
         texture: Handle<GpuTexture>,
         use_tex: bool,
     ) {
@@ -485,7 +486,7 @@ impl Renderer {
         texture.update_rgba8(&self.queue, atlas.width(), atlas.height(), atlas.pixels())
     }
 
-    pub fn render(&mut self) -> anyhow::Result<()> {
+    pub fn render(&mut self, clear: &Color) -> anyhow::Result<()> {
         if !self.is_surface_configured {
             return Ok(());
         }
@@ -526,12 +527,7 @@ impl Renderer {
                 resolve_target: None,
                 depth_slice: None,
                 ops: wgpu::Operations {
-                    load: wgpu::LoadOp::Clear(wgpu::Color {
-                        r: 1.0,
-                        g: 1.0,
-                        b: 1.0,
-                        a: 1.0,
-                    }),
+                    load: wgpu::LoadOp::Clear(wgpu::Color::from(*clear)),
                     store: wgpu::StoreOp::Store,
                 },
             })],

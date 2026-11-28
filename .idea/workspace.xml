@@ -37,12 +37,12 @@
     </cargoProject>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bb3f9a5c-a890-44e0-9a9f-4dac30c6bf13" name="Changes" comment="feat: add basic camera behavior">
+    <list default="true" id="bb3f9a5c-a890-44e0-9a9f-4dac30c6bf13" name="Changes" comment="feat: add font atlas texture sync">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/engine/application.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/engine/application.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/engine/color.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/engine/color.rs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/engine/renderer.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/engine/renderer.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/engine/text/font.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/engine/text/font.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/engine/text/textbuffer.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/engine/text/textbuffer.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/engine/texture.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/engine/texture.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/engine/vertex.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/engine/vertex.rs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -55,7 +55,7 @@
   <component name="EmbeddingIndexingInfo">
     <option name="cachedIndexableFilesCount" value="7402" />
   </component>
-  <component name="ExecutionTargetManager" SELECTED_TARGET="RsBuildProfile:release" />
+  <component name="ExecutionTargetManager" SELECTED_TARGET="RsBuildProfile:dev" />
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
@@ -73,18 +73,18 @@
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
     <option name="ROOT_SYNC" value="DONT_SYNC" />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "theshubhamdeveloper"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;theshubhamdeveloper&quot;
   }
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "git@github.com:theshubhamdeveloper/astra-engine.git",
-    "accountId": "90ae10b1-e923-4d46-af5e-f81f91a14cf1"
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;git@github.com:theshubhamdeveloper/astra-engine.git&quot;,
+    &quot;accountId&quot;: &quot;90ae10b1-e923-4d46-af5e-f81f91a14cf1&quot;
   }
-}]]></component>
+}</component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/cpp/include/astra/core/atlas_builder.hpp" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/cpp/include/astra/graphics/font/font_instance.hpp" root0="FORCE_HIGHLIGHTING" />
@@ -102,59 +102,59 @@
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0000000002573288" />
-      <entry key="S5" value="1.000199601050858" />
-      <entry key="S10" value="1.0197993625077706" />
-      <entry key="S30" value="1.611574733694114" />
-      <entry key="S60" value="3.1822167289444057" />
-      <entry key="M2" value="7.845147586377011" />
-      <entry key="M5" value="32.339666375367926" />
-      <entry key="M10" value="68.09090725323756" />
-      <entry key="M15" value="92.08685950441355" />
-      <entry key="M30" value="132.87633617504503" />
-      <entry key="H1" value="168.07905116721653" />
-      <entry key="H2" value="214.93708202101024" />
-      <entry key="H4" value="344.6334367588244" />
-      <entry key="D1" value="1559.6967637010698" />
-      <entry key="W1" value="6271.898657611099" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0000000000002203" />
+      <entry key="S10" value="1.0000009390013225" />
+      <entry key="S30" value="1.0447449895598195" />
+      <entry key="S60" value="1.9030461417914406" />
+      <entry key="M2" value="6.463916306059103" />
+      <entry key="M5" value="29.40498004266786" />
+      <entry key="M10" value="76.79174065808121" />
+      <entry key="M15" value="121.58396019814151" />
+      <entry key="M30" value="221.45872262568585" />
+      <entry key="H1" value="325.8184334060962" />
+      <entry key="H2" value="424.8332450219586" />
+      <entry key="H4" value="580.4543922269245" />
+      <entry key="D1" value="1821.1015895482217" />
+      <entry key="W1" value="6551.029101383102" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.2108417949302838E-278" />
-      <entry key="MS500" value="2.6404255370972195E-56" />
-      <entry key="S2" value="1.6891470785163932E-14" />
-      <entry key="S5" value="4.53778294926096E-6" />
-      <entry key="S10" value="0.003048728320077222" />
-      <entry key="S30" value="0.3923586466052772" />
-      <entry key="S60" value="2.118139743213011" />
-      <entry key="M2" value="5.599622141704272" />
-      <entry key="M5" value="10.478705574933585" />
-      <entry key="M10" value="13.516438911267675" />
-      <entry key="M15" value="15.332642810258783" />
-      <entry key="M30" value="18.692229198999303" />
-      <entry key="H1" value="21.865218078851637" />
-      <entry key="H2" value="26.487188521637215" />
-      <entry key="H4" value="40.805878078530945" />
-      <entry key="D1" value="283.6845601263757" />
-      <entry key="W1" value="1488.1234129747797" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="5.383366043429361E-132" />
+      <entry key="S2" value="1.5232230472610516E-33" />
+      <entry key="S5" value="7.47571436592015E-14" />
+      <entry key="S10" value="2.8297344042793246E-7" />
+      <entry key="S30" value="0.009084160473379631" />
+      <entry key="S60" value="0.1583689135834376" />
+      <entry key="M2" value="0.8274524601383887" />
+      <entry key="M5" value="3.5373090224006645" />
+      <entry key="M10" value="9.200284544340265" />
+      <entry key="M15" value="14.938141980292148" />
+      <entry key="M30" value="27.874969708847882" />
+      <entry key="H1" value="41.06303443717297" />
+      <entry key="H2" value="52.93671536713142" />
+      <entry key="H4" value="70.8710939479924" />
+      <entry key="D1" value="314.8268999190611" />
+      <entry key="W1" value="1521.2227245813613" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.7631296044802796" />
-      <entry key="MS500" value="0.9473700705992677" />
-      <entry key="S2" value="0.9865745660879903" />
-      <entry key="S5" value="0.9947751821445434" />
-      <entry key="S10" value="1.0179590564976573" />
-      <entry key="S30" value="1.9614230927031457" />
-      <entry key="S60" value="5.200041165709786" />
-      <entry key="M2" value="13.320491963376604" />
-      <entry key="M5" value="42.72819537667999" />
-      <entry key="M10" value="81.54979214885024" />
-      <entry key="M15" value="107.37654256641173" />
-      <entry key="M30" value="151.54320732788102" />
-      <entry key="H1" value="189.92982644108193" />
-      <entry key="H2" value="241.4150576463236" />
-      <entry key="H4" value="385.4306534837579" />
-      <entry key="D1" value="1843.3706056901624" />
-      <entry key="W1" value="7760.014729500117" />
+      <entry key="MS100" value="6.624044567615586E-4" />
+      <entry key="MS500" value="0.23132610700946302" />
+      <entry key="S2" value="0.6935154845656926" />
+      <entry key="S5" value="0.86381842843804" />
+      <entry key="S10" value="0.9294194854335843" />
+      <entry key="S30" value="1.0288573135248713" />
+      <entry key="S60" value="2.0421700266017964" />
+      <entry key="M2" value="7.268215718300661" />
+      <entry key="M5" value="32.91181207933036" />
+      <entry key="M10" value="85.9528027471886" />
+      <entry key="M15" value="136.4793697168202" />
+      <entry key="M30" value="249.29386669375734" />
+      <entry key="H1" value="366.85242088121834" />
+      <entry key="H2" value="477.75098926300785" />
+      <entry key="H4" value="651.3114896629373" />
+      <entry key="D1" value="2135.916869740582" />
+      <entry key="W1" value="8072.2443436770245" />
     </decayedShown>
   </component>
   <component name="ProjectApplicationVersion">
@@ -238,7 +238,7 @@
       </method>
     </configuration>
     <configuration name="Run" type="CargoCommandRunConfiguration" factoryName="Cargo Command" nameIsGenerated="true">
-      <option name="buildProfileId" value="release" />
+      <option name="buildProfileId" value="dev" />
       <option name="command" value="run" />
       <option name="workingDirectory" value="file://$PROJECT_DIR$" />
       <envs />
@@ -716,7 +716,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="feat(graphics): add text atlas for faster render" />
     <MESSAGE value="feat(graphics): add basic kerning" />
     <MESSAGE value="feat(shaders): add text shader" />
     <MESSAGE value="feat(core): add basic operators in Handle" />
@@ -741,7 +740,8 @@
     <MESSAGE value="refactor: move rust to root folder" />
     <MESSAGE value="feat: add basic input system" />
     <MESSAGE value="feat: add basic camera behavior" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: add basic camera behavior" />
+    <MESSAGE value="feat: add font atlas texture sync" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: add font atlas texture sync" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

@@ -6,7 +6,7 @@ pub struct Vertex {
     pub position: [f32; 2],
     pub tex_coords: [f32; 2],
     pub use_tex: u32,
-    pub color: [u8; 4],
+    pub color: [f32; 4],
 }
 
 impl Vertex {
@@ -33,7 +33,7 @@ impl Vertex {
                 wgpu::VertexAttribute {
                     offset: (size_of::<[f32; 4]>() + size_of::<u32>()) as BufferAddress,
                     shader_location: 3,
-                    format: wgpu::VertexFormat::Unorm8x4,
+                    format: wgpu::VertexFormat::Float32x4,
                 },
             ],
         }

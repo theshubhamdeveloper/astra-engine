@@ -20,9 +20,7 @@ pub struct Application {
     time: Time,
     input: Arc<Mutex<Input>>,
     canvas: Option<Canvas>,
-    text_buffer: Option<TextBuffer>,
     texture_manager: Arc<Mutex<ResourceManager<GpuTexture>>>,
-    written_text: String,
 }
 
 impl ApplicationHandler for Application {
@@ -51,21 +49,18 @@ impl ApplicationHandler for Application {
             .unwrap(),
         ));
 
-        let mut text_buffer = TextBuffer::new(font.clone(), 36.0);
-        text_buffer.set_wrap_width(Some(500.0)).unwrap();
+        // let mut text_buffer = TextBuffer::new(font.clone(), 32.0 * 2.0);
+        // text_buffer.set_wrap_width(Some(500.0)).unwrap();
         // text_buffer.set_text(include_str!("application.rs"));
-        text_buffer.set_weight(500);
-        text_buffer
-            .set_line_height(Some(text_buffer.default_line_height() * 1.3))
-            .unwrap();
+        // text_buffer.set_weight(800);
+        // text_buffer
+        // .set_line_height(Some(text_buffer.default_line_height() * 1.3))
+        // .unwrap();
         // text_buffer.set_italic(true);
-        text_buffer.shape().unwrap();
 
         self.window = Some(window);
         self.canvas = Some(Canvas::new(renderer.clone()));
         self.renderer = Some(renderer);
-
-        self.text_buffer = Some(text_buffer)
     }
 
     fn window_event(&mut self, event_loop: &ActiveEventLoop, _id: WindowId, event: WindowEvent) {
@@ -208,70 +203,17 @@ impl Application {
             time: Time::new(),
             input: Arc::new(Mutex::new(Input::default())),
             canvas: None,
-            text_buffer: None,
             texture_manager: Arc::new(Mutex::new(ResourceManager::new())),
-            written_text: "".to_string(),
         }
     }
 
     pub fn update(&mut self) {
         self.time.update();
 
-        println!("{:?}", self.input.lock().unwrap().text_input());
-
-        self.written_text.push_str(
-            self.input
-                .lock()
-                .unwrap()
-                .text_input()
-                .iter()
-                .collect::<String>()
-                .as_str(),
-        );
-
-        if let (Some(canvas), Some(text_buffer)) = (self.canvas.as_mut(), self.text_buffer.as_mut())
-        {
-            text_buffer.set_text(&self.written_text);
-
-            let paint = Paint {
-                color: Color::BLACK,
-                ..Paint::default()
-            };
-
-            let layout = text_buffer.get_layout().unwrap();
-
-            canvas.draw_rect(
-                &Rect {
-                    width: layout.width,
-                    height: layout.height,
-                    corner_radius: [20.0, 0.0, 0.0, 0.0],
-                },
-                &Transform {
-                    position: vec2(0.0, 0.0),
-                    rotation: 0.0,
-                    scale: Vec2::new(1.0, 1.0),
-                },
-                &Paint {
-                    color: Color::GREEN,
-                    ..Paint::default()
-                },
-            );
-
-            canvas.draw_text(
-                layout,
-                &Transform {
-                    position: Vec2::ZERO,
-                    rotation: 0.0,
-                    scale: Vec2::new(1.0, 1.0),
-                },
-                &paint,
-            )
-        }
-
         if let Some(ref renderer) = self.renderer {
             let mut renderer = renderer.lock().unwrap();
             renderer.update_camera_behavior(&self.input.lock().unwrap());
-            renderer.render().unwrap();
+            renderer.render(&Color::from_rgb(30, 30, 34)).unwrap();
         }
     }
 }
