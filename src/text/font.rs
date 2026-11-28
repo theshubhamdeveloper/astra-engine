@@ -5,7 +5,9 @@ use anyhow::bail;
 use std::collections::HashMap;
 use swash::scale::{Render, ScaleContext, Source, StrikeWith};
 use swash::zeno::Format;
-use swash::{Attributes, CacheKey, Charmap, FontRef, GlyphId, Stretch, Style, Synthesis, Weight};
+use swash::{
+    Attributes, CacheKey, Charmap, FontRef, GlyphId, Setting, Stretch, Style, Synthesis, Weight,
+};
 
 const GLYPH_SOURCES: &[Source] = &[Source::Outline, Source::Bitmap(StrikeWith::BestFit)];
 
@@ -82,12 +84,13 @@ impl Font {
                 Style::Normal
             },
         ));
+        let variations = Self::variation_settings_for_font(font, &synthesis);
 
         let mut scaler = self
             .scale_context
             .builder(font)
             .size(glyph_key.size as f32)
-            .variations(synthesis.variations().iter().copied())
+            .variations(variations)
             .hint(true)
             .build();
 
@@ -178,6 +181,30 @@ impl Font {
             Weight(weight),
             if italic { Style::Italic } else { Style::Normal },
         ))
+    }
+
+    pub fn variation_settings(&self, synthesis: &Synthesis) -> Vec<Setting<f32>> {
+        Self::variation_settings_for_font(self.as_ref(), synthesis)
+    }
+
+    fn variation_settings_for_font(font: FontRef<'_>, synthesis: &Synthesis) -> Vec<Setting<f32>> {
+        let mut settings: Vec<_> = font
+            .variations()
+            .map(|variation| Setting {
+                tag: variation.tag(),
+                value: variation.default_value(),
+            })
+            .collect();
+
+        for setting in synthesis.variations() {
+            if let Some(axis) = settings.iter_mut().find(|axis| axis.tag == setting.tag) {
+                axis.value = setting.value;
+            } else {
+                settings.push(*setting);
+            }
+        }
+
+        settings
     }
 
     pub fn charmap(&self) -> Charmap<'_> {

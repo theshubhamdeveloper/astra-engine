@@ -190,6 +190,7 @@ impl TextBuffer {
         let mut font = self.font.lock().unwrap();
 
         let synthesis = font.synthesis(self.weight, self.italic);
+        let variations = font.variation_settings(&synthesis);
         let italic_shear = synthesis
             .skew()
             .map(|degrees| degrees.to_radians().tan())
@@ -200,7 +201,7 @@ impl TextBuffer {
             .script(Script::Latin)
             .direction(Direction::LeftToRight)
             .size(self.size)
-            .variations(synthesis.variations().iter().copied())
+            .variations(variations)
             .build();
 
         shaper.add_str(self.text.as_str());
@@ -590,5 +591,43 @@ mod tests {
         buffer.set_text("B");
         buffer.shape().unwrap();
         assert!(font.lock().unwrap().is_atlas_dirty());
+    }
+
+    #[test]
+    fn shared_font_keeps_glyphs_at_distinct_weights() {
+        let font = Arc::new(Mutex::new(
+            Font::from_bytes(
+                include_bytes!("../../assets/fonts/JetBrainsMono/JetBrainsMono[wght].ttf").to_vec(),
+                0,
+            )
+            .unwrap(),
+        ));
+        let mut bold = TextBuffer::new(font.clone(), 36.0);
+        bold.set_weight(900);
+        bold.set_text("O");
+        let bold_glyph = bold.get_layout().unwrap().glyphs[0];
+
+        let mut regular = TextBuffer::new(font.clone(), 36.0);
+        regular.set_text("O");
+        let regular_glyph = regular.get_layout().unwrap().glyphs[0];
+
+        assert_ne!(regular_glyph.atlas_region, bold_glyph.atlas_region);
+
+        let font = font.lock().unwrap();
+        let atlas = font.atlas();
+        let alpha_sum = |region: AtlasRegion| {
+            (region.y..region.y + region.height)
+                .flat_map(|y| {
+                    (region.x..region.x + region.width).map(move |x| {
+                        atlas.pixels()[(y as usize * atlas.width() as usize + x as usize) * 4 + 3]
+                    })
+                })
+                .map(u64::from)
+                .sum::<u64>()
+        };
+        assert_ne!(
+            alpha_sum(regular_glyph.atlas_region),
+            alpha_sum(bold_glyph.atlas_region)
+        );
     }
 }
