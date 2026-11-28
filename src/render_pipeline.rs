@@ -1,4 +1,4 @@
-use crate::engine::vertex::Vertex;
+use crate::vertex::Vertex;
 
 pub struct RenderPipeline {
     pub pipeline: wgpu::RenderPipeline,

@@ -1,5 +1,6 @@
-use crate::engine::{paint::Paint, shapes::Rect};
-use crate::engine::text::textbuffer::TextLayout;
+use crate::paint::Paint;
+use crate::shapes::Rect;
+use crate::text::textbuffer::TextLayout;
 
 pub enum DrawCommand {
     FillRect {

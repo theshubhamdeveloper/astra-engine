@@ -1,6 +1,6 @@
-use crate::engine::GpuTexture;
-use crate::engine::resource_manager::Handle;
-use crate::engine::texture_atlas::{AtlasRegion, TextureAtlas};
+use crate::GpuTexture;
+use crate::resource_manager::Handle;
+use crate::texture_atlas::{AtlasRegion, TextureAtlas};
 use anyhow::bail;
 use std::collections::HashMap;
 use swash::scale::{Render, ScaleContext, Source, StrikeWith};

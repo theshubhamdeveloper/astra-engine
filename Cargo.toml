@@ -2,6 +2,10 @@
 name = "astra-engine"
 version = "0.1.0"
 edition = "2024"
+description = "Astra 2D rendering and input engine"
+
+[lib]
+path = "src/lib.rs"
 
 [dependencies]
 glam = { version = "0.33.11", features = ["bytemuck"] }

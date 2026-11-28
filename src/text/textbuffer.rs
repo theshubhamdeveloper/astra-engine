@@ -1,7 +1,7 @@
-use crate::engine::resource_manager::Handle;
-use crate::engine::text::font::{Font, GlyphKey};
-use crate::engine::texture_atlas::AtlasRegion;
-use crate::engine::{Color, GpuTexture};
+use crate::resource_manager::Handle;
+use crate::text::font::{Font, GlyphKey};
+use crate::texture_atlas::AtlasRegion;
+use crate::{Color, GpuTexture};
 use std::sync::{Arc, Mutex};
 use swash::GlyphId;
 use swash::shape::{Direction, ShapeContext};
@@ -421,8 +421,7 @@ mod tests {
     fn layout_text(text: &str, width: Option<f32>) -> TextLayout {
         let font = Arc::new(Mutex::new(
             Font::from_bytes(
-                include_bytes!("../../../assets/fonts/JetBrainsMono/JetBrainsMono[wght].ttf")
-                    .to_vec(),
+                include_bytes!("../../assets/fonts/JetBrainsMono/JetBrainsMono[wght].ttf").to_vec(),
                 0,
             )
             .unwrap(),
@@ -446,8 +445,7 @@ mod tests {
     fn wrap_width_can_be_changed_after_construction() {
         let font = Arc::new(Mutex::new(
             Font::from_bytes(
-                include_bytes!("../../../assets/fonts/JetBrainsMono/JetBrainsMono[wght].ttf")
-                    .to_vec(),
+                include_bytes!("../../assets/fonts/JetBrainsMono/JetBrainsMono[wght].ttf").to_vec(),
                 0,
             )
             .unwrap(),
@@ -484,8 +482,7 @@ mod tests {
     fn italic_style_is_applied_to_positioned_glyphs() {
         let font = Arc::new(Mutex::new(
             Font::from_bytes(
-                include_bytes!("../../../assets/fonts/JetBrainsMono/JetBrainsMono[wght].ttf")
-                    .to_vec(),
+                include_bytes!("../../assets/fonts/JetBrainsMono/JetBrainsMono[wght].ttf").to_vec(),
                 0,
             )
             .unwrap(),
@@ -506,8 +503,7 @@ mod tests {
     fn custom_line_height_controls_layout_height_and_can_be_reset() {
         let font = Arc::new(Mutex::new(
             Font::from_bytes(
-                include_bytes!("../../../assets/fonts/JetBrainsMono/JetBrainsMono[wght].ttf")
-                    .to_vec(),
+                include_bytes!("../../assets/fonts/JetBrainsMono/JetBrainsMono[wght].ttf").to_vec(),
                 0,
             )
             .unwrap(),
@@ -530,8 +526,7 @@ mod tests {
     fn rejects_invalid_custom_line_height() {
         let font = Arc::new(Mutex::new(
             Font::from_bytes(
-                include_bytes!("../../../assets/fonts/JetBrainsMono/JetBrainsMono[wght].ttf")
-                    .to_vec(),
+                include_bytes!("../../assets/fonts/JetBrainsMono/JetBrainsMono[wght].ttf").to_vec(),
                 0,
             )
             .unwrap(),
@@ -546,8 +541,7 @@ mod tests {
     fn exposes_text_properties_and_measured_layout_size() {
         let font = Arc::new(Mutex::new(
             Font::from_bytes(
-                include_bytes!("../../../assets/fonts/JetBrainsMono/JetBrainsMono[wght].ttf")
-                    .to_vec(),
+                include_bytes!("../../assets/fonts/JetBrainsMono/JetBrainsMono[wght].ttf").to_vec(),
                 0,
             )
             .unwrap(),
@@ -581,8 +575,7 @@ mod tests {
     fn marks_atlas_dirty_when_shaping_adds_new_glyphs() {
         let font = Arc::new(Mutex::new(
             Font::from_bytes(
-                include_bytes!("../../../assets/fonts/JetBrainsMono/JetBrainsMono[wght].ttf")
-                    .to_vec(),
+                include_bytes!("../../assets/fonts/JetBrainsMono/JetBrainsMono[wght].ttf").to_vec(),
                 0,
             )
             .unwrap(),

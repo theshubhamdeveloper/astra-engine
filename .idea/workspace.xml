@@ -35,14 +35,40 @@
         <feature name="default" enabled="true" />
       </package>
     </cargoProject>
+    <cargoProject FILE="$PROJECT_DIR$/examples/code-editor/Cargo.toml">
+      <package file="$PROJECT_DIR$/examples/code-editor">
+        <feature name="default" enabled="true" />
+      </package>
+    </cargoProject>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bb3f9a5c-a890-44e0-9a9f-4dac30c6bf13" name="Changes" comment="feat: add font atlas texture sync">
+    <list default="true" id="bb3f9a5c-a890-44e0-9a9f-4dac30c6bf13" name="Changes" comment="feat: add color conversions">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/engine/application.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/engine/application.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/engine/color.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/engine/color.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/engine/renderer.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/engine/renderer.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/engine/vertex.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/engine/vertex.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cargo.toml" beforeDir="false" afterPath="$PROJECT_DIR$/Cargo.toml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/engine/application.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/application.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/engine/batch.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/batch.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/engine/buffer.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/buffer.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/engine/camera.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/camera.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/engine/canvas.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/canvas.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/engine/color.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/color.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/engine/draw_command.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/draw_command.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/engine/input.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/input.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/engine/mod.rs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/engine/paint.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/paint.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/engine/render_pipeline.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/render_pipeline.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/engine/renderer.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/renderer.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/engine/resource_manager.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/resource_manager.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/engine/shapes.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/shapes.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/engine/text/font.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/text/font.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/engine/text/mod.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/text/mod.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/engine/text/textbuffer.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/text/textbuffer.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/engine/texture.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/texture.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/engine/texture_atlas.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/texture_atlas.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/engine/time.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/time.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/engine/transform.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/transform.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/engine/vertex.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/vertex.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/lib.rs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -86,10 +112,8 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="file://$PROJECT_DIR$/cpp/include/astra/core/atlas_builder.hpp" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/cpp/include/astra/graphics/font/font_instance.hpp" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/cpp/include/astra/graphics/renderer.hpp" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/cpp/src/main.cpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Cargo.toml" root0="SKIP_INSPECTION" />
+    <setting file="file://$PROJECT_DIR$/src/batch.rs" root0="SKIP_INSPECTION" />
   </component>
   <component name="MacroExpansionManager">
     <option name="directoryName" value="1a3FtKtM" />
@@ -100,61 +124,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0000000000002203" />
-      <entry key="S10" value="1.0000009390013225" />
-      <entry key="S30" value="1.0447449895598195" />
-      <entry key="S60" value="1.9030461417914406" />
-      <entry key="M2" value="6.463916306059103" />
-      <entry key="M5" value="29.40498004266786" />
-      <entry key="M10" value="76.79174065808121" />
-      <entry key="M15" value="121.58396019814151" />
-      <entry key="M30" value="221.45872262568585" />
-      <entry key="H1" value="325.8184334060962" />
-      <entry key="H2" value="424.8332450219586" />
-      <entry key="H4" value="580.4543922269245" />
-      <entry key="D1" value="1821.1015895482217" />
-      <entry key="W1" value="6551.029101383102" />
+      <entry key="MS100" value="1.570837265656918E-229" />
+      <entry key="MS500" value="1.7347074320230706E-46" />
+      <entry key="S2" value="3.636543183000969E-12" />
+      <entry key="S5" value="2.915515872419344E-5" />
+      <entry key="S10" value="0.008928444640965217" />
+      <entry key="S30" value="1.1990746765281435" />
+      <entry key="S60" value="5.461878969939729" />
+      <entry key="M2" value="14.90780161317185" />
+      <entry key="M5" value="46.892393201929636" />
+      <entry key="M10" value="104.17604344010317" />
+      <entry key="M15" value="157.88209903110473" />
+      <entry key="M30" value="295.10347427270796" />
+      <entry key="H1" value="487.23547303031734" />
+      <entry key="H2" value="694.9156825741576" />
+      <entry key="H4" value="929.795801393506" />
+      <entry key="D1" value="2260.6578531372515" />
+      <entry key="W1" value="7030.720936710073" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="5.383366043429361E-132" />
-      <entry key="S2" value="1.5232230472610516E-33" />
-      <entry key="S5" value="7.47571436592015E-14" />
-      <entry key="S10" value="2.8297344042793246E-7" />
-      <entry key="S30" value="0.009084160473379631" />
-      <entry key="S60" value="0.1583689135834376" />
-      <entry key="M2" value="0.8274524601383887" />
-      <entry key="M5" value="3.5373090224006645" />
-      <entry key="M10" value="9.200284544340265" />
-      <entry key="M15" value="14.938141980292148" />
-      <entry key="M30" value="27.874969708847882" />
-      <entry key="H1" value="41.06303443717297" />
-      <entry key="H2" value="52.93671536713142" />
-      <entry key="H4" value="70.8710939479924" />
-      <entry key="D1" value="314.8268999190611" />
-      <entry key="W1" value="1521.2227245813613" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000000000000175" />
+      <entry key="S5" value="1.0000037632797878" />
+      <entry key="S10" value="1.0026493242709886" />
+      <entry key="S30" value="1.2622078600498288" />
+      <entry key="S60" value="2.049414396791871" />
+      <entry key="M2" value="4.555067163423171" />
+      <entry key="M5" value="15.190700006753916" />
+      <entry key="M10" value="29.362347174908646" />
+      <entry key="M15" value="38.96084452091282" />
+      <entry key="M30" value="57.69711086749134" />
+      <entry key="H1" value="80.69084592936937" />
+      <entry key="H2" value="104.81541853591953" />
+      <entry key="H4" value="131.7633091310502" />
+      <entry key="D1" value="382.11236426316685" />
+      <entry key="W1" value="1592.7280749623053" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="6.624044567615586E-4" />
-      <entry key="MS500" value="0.23132610700946302" />
-      <entry key="S2" value="0.6935154845656926" />
-      <entry key="S5" value="0.86381842843804" />
-      <entry key="S10" value="0.9294194854335843" />
-      <entry key="S30" value="1.0288573135248713" />
-      <entry key="S60" value="2.0421700266017964" />
-      <entry key="M2" value="7.268215718300661" />
-      <entry key="M5" value="32.91181207933036" />
-      <entry key="M10" value="85.9528027471886" />
-      <entry key="M15" value="136.4793697168202" />
-      <entry key="M30" value="249.29386669375734" />
-      <entry key="H1" value="366.85242088121834" />
-      <entry key="H2" value="477.75098926300785" />
-      <entry key="H4" value="651.3114896629373" />
-      <entry key="D1" value="2135.916869740582" />
-      <entry key="W1" value="8072.2443436770245" />
+      <entry key="MS100" value="0.0010040174088438152" />
+      <entry key="MS500" value="0.25139014509961705" />
+      <entry key="S2" value="0.7080877191103386" />
+      <entry key="S5" value="0.8710639213663521" />
+      <entry key="S10" value="0.9444219642614187" />
+      <entry key="S30" value="2.4224813340128275" />
+      <entry key="S60" value="7.462873564216364" />
+      <entry key="M2" value="19.39399914644935" />
+      <entry key="M5" value="61.98456817817323" />
+      <entry key="M10" value="133.44180760092223" />
+      <entry key="M15" value="196.75632942937003" />
+      <entry key="M30" value="352.7340013201115" />
+      <entry key="H1" value="567.8778123345752" />
+      <entry key="H2" value="799.698448639588" />
+      <entry key="H4" value="1061.5370143838647" />
+      <entry key="D1" value="2642.7571089977137" />
+      <entry key="W1" value="8623.441292484198" />
     </decayedShown>
   </component>
   <component name="ProjectApplicationVersion">
@@ -183,6 +207,8 @@
   &quot;keyToString&quot;: {
     &quot;C/C++ File.main.cpp.executor&quot;: &quot;Debug&quot;,
     &quot;CMake Application.astra_engine.executor&quot;: &quot;Debug&quot;,
+    &quot;Cargo.Build.executor&quot;: &quot;Run&quot;,
+    &quot;Cargo.Run code-editor.executor&quot;: &quot;Run&quot;,
     &quot;Cargo.Run.executor&quot;: &quot;Run&quot;,
     &quot;CidrDebugProfileConversion&quot;: &quot;true&quot;,
     &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
@@ -202,7 +228,7 @@
     &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
     &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
     &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/Users/thedeveloper/dev/astra-engine&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/thedeveloper/dev/astra-engine/src&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
@@ -220,26 +246,27 @@
 }</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src" />
       <recent name="$PROJECT_DIR$/assets" />
       <recent name="$PROJECT_DIR$/assets/shaders" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src" />
       <recent name="$PROJECT_DIR$/cpp" />
       <recent name="$PROJECT_DIR$/include/astra/core" />
       <recent name="$PROJECT_DIR$/include/astra/graphics/font" />
       <recent name="$PROJECT_DIR$/src/graphics/font" />
-      <recent name="$PROJECT_DIR$/assets/fonts" />
     </key>
   </component>
-  <component name="RunManager">
+  <component name="RunManager" selected="Cargo.Run code-editor">
     <configuration default="true" type="CLionExternalRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true">
       <method v="2">
         <option name="CLION.EXTERNAL.BUILD" enabled="true" />
       </method>
     </configuration>
-    <configuration name="Run" type="CargoCommandRunConfiguration" factoryName="Cargo Command" nameIsGenerated="true">
+    <configuration name="Build" type="CargoCommandRunConfiguration" factoryName="Cargo Command">
       <option name="buildProfileId" value="dev" />
-      <option name="command" value="run" />
+      <option name="command" value="build" />
       <option name="workingDirectory" value="file://$PROJECT_DIR$" />
       <envs />
       <option name="emulateTerminal" value="true" />
@@ -255,6 +282,33 @@
         <option name="CARGO.BUILD_TASK_PROVIDER" enabled="true" />
       </method>
     </configuration>
+    <configuration name="Run code-editor" type="CargoCommandRunConfiguration" factoryName="Cargo Command" temporary="true">
+      <option name="buildProfileId" value="dev" />
+      <option name="command" value="run --package code-editor --bin code-editor" />
+      <option name="workingDirectory" value="file://$PROJECT_DIR$/examples/code-editor" />
+      <envs />
+      <option name="emulateTerminal" value="true" />
+      <option name="channel" value="DEFAULT" />
+      <option name="requiredFeatures" value="true" />
+      <option name="allFeatures" value="false" />
+      <option name="withSudo" value="false" />
+      <option name="buildTarget" value="REMOTE" />
+      <option name="backtrace" value="SHORT" />
+      <option name="isRedirectInput" value="false" />
+      <option name="redirectInputPath" value="" />
+      <method v="2">
+        <option name="CARGO.BUILD_TASK_PROVIDER" enabled="true" />
+      </method>
+    </configuration>
+    <list>
+      <item itemvalue="Cargo.Build" />
+      <item itemvalue="Cargo.Run code-editor" />
+    </list>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Cargo.Run code-editor" />
+      </list>
+    </recent_temporary>
   </component>
   <component name="RustProjectSettings">
     <option name="toolchainHomeDirectory" value="$USER_HOME$/.cargo/bin" />
@@ -716,7 +770,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="feat(graphics): add basic kerning" />
     <MESSAGE value="feat(shaders): add text shader" />
     <MESSAGE value="feat(core): add basic operators in Handle" />
     <MESSAGE value="feat(core): add index 0 as Dummy and Invalid" />
@@ -741,7 +794,8 @@
     <MESSAGE value="feat: add basic input system" />
     <MESSAGE value="feat: add basic camera behavior" />
     <MESSAGE value="feat: add font atlas texture sync" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: add font atlas texture sync" />
+    <MESSAGE value="feat: add color conversions" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: add color conversions" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

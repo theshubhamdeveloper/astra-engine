@@ -1,6 +1,6 @@
-use crate::engine::Color;
-use crate::engine::resource_manager::Handle;
-use crate::engine::texture::GpuTexture;
+use crate::Color;
+use crate::resource_manager::Handle;
+use crate::texture::GpuTexture;
 
 #[derive(Copy, Clone, Default)]
 pub struct Paint {

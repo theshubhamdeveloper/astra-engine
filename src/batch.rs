@@ -1,5 +1,5 @@
-use crate::engine::buffer::GpuBuffer;
-use crate::engine::vertex::Vertex;
+use crate::buffer::GpuBuffer;
+use crate::vertex::Vertex;
 
 pub struct Batch {
     pub vertices: Vec<Vertex>,

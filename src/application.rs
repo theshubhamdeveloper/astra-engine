@@ -1,9 +1,9 @@
-use crate::engine::input::{Input, InputEvent};
-use crate::engine::resource_manager::ResourceManager;
-use crate::engine::text::{font::Font, textbuffer::TextBuffer};
-use crate::engine::texture::GpuTexture;
-use crate::engine::{Canvas, Color, Paint, Rect, Renderer, Time, Transform};
-use glam::{Vec2, vec2};
+use crate::input::{Input, InputEvent};
+use crate::resource_manager::ResourceManager;
+use crate::texture::GpuTexture;
+use crate::{Canvas, Color, Renderer, Time};
+use anyhow::Context;
+use glam::vec2;
 use std::sync::{Arc, Mutex};
 use winit::{
     application::ApplicationHandler,
@@ -13,14 +13,20 @@ use winit::{
     window::{Window, WindowAttributes, WindowId},
 };
 
+type UpdateCallback = Box<dyn FnMut(&mut Canvas, &Input, f64) -> anyhow::Result<()>>;
+
 pub struct Application {
     window: Option<Arc<Window>>,
-    window_attributes: Option<WindowAttributes>,
+    window_attributes: WindowAttributes,
     renderer: Option<Arc<Mutex<Renderer>>>,
     time: Time,
     input: Arc<Mutex<Input>>,
     canvas: Option<Canvas>,
     texture_manager: Arc<Mutex<ResourceManager<GpuTexture>>>,
+    update_callback: UpdateCallback,
+    clear_color: Color,
+    continuous_rendering: bool,
+    fatal_error: Option<anyhow::Error>,
 }
 
 impl ApplicationHandler for Application {
@@ -29,53 +35,28 @@ impl ApplicationHandler for Application {
     }
 
     fn resumed(&mut self, event_loop: &ActiveEventLoop) {
-        let window = Arc::new(
-            event_loop
-                .create_window(self.window_attributes.take().unwrap())
-                .unwrap(),
-        );
-        window.set_ime_allowed(true);
-
-        let renderer = Arc::new(Mutex::new(
-            pollster::block_on(Renderer::new(window.clone(), self.texture_manager.clone()))
-                .unwrap(),
-        ));
-
-        let font = Arc::new(Mutex::new(
-            Font::from_bytes(
-                include_bytes!("../../assets/fonts/JetBrainsMono/JetBrainsMono[wght].ttf").to_vec(),
-                0,
-            )
-            .unwrap(),
-        ));
-
-        // let mut text_buffer = TextBuffer::new(font.clone(), 32.0 * 2.0);
-        // text_buffer.set_wrap_width(Some(500.0)).unwrap();
-        // text_buffer.set_text(include_str!("application.rs"));
-        // text_buffer.set_weight(800);
-        // text_buffer
-        // .set_line_height(Some(text_buffer.default_line_height() * 1.3))
-        // .unwrap();
-        // text_buffer.set_italic(true);
-
-        self.window = Some(window);
-        self.canvas = Some(Canvas::new(renderer.clone()));
-        self.renderer = Some(renderer);
-    }
-
-    fn window_event(&mut self, event_loop: &ActiveEventLoop, _id: WindowId, event: WindowEvent) {
-        let renderer_exists = self.renderer.is_some();
-        if !renderer_exists {
+        if self.window.is_some() {
             return;
         }
 
+        if let Err(error) = self.initialize(event_loop) {
+            self.fatal_error = Some(error.context("initializing Astra application"));
+            event_loop.exit();
+        }
+    }
+
+    fn window_event(&mut self, event_loop: &ActiveEventLoop, id: WindowId, event: WindowEvent) {
+        if self.window.as_ref().is_none_or(|window| window.id() != id) {
+            return;
+        }
+
+        let is_redraw = matches!(&event, WindowEvent::RedrawRequested);
+        let is_close = matches!(&event, WindowEvent::CloseRequested);
         match event {
-            WindowEvent::CloseRequested => {
-                event_loop.exit();
-            }
+            WindowEvent::CloseRequested => event_loop.exit(),
 
             WindowEvent::Resized(size) => {
-                if let Some(ref renderer) = self.renderer {
+                if let Some(renderer) = &self.renderer {
                     renderer.lock().unwrap().resize(size.width, size.height);
                 }
             }
@@ -176,21 +157,39 @@ impl ApplicationHandler for Application {
                 self.input.lock().unwrap().update(&InputEvent::DoubleTap);
             }
 
-            WindowEvent::Focused(false) => {
-                self.input.lock().unwrap().reset();
-            }
+            WindowEvent::Focused(false) => self.input.lock().unwrap().reset(),
 
             WindowEvent::RedrawRequested => {
-                self.update();
+                if let Err(error) = self.update() {
+                    self.fatal_error = Some(error.context("updating Astra application"));
+                    event_loop.exit();
+                }
             }
 
             _ => (),
         }
-    }
-    fn about_to_wait(&mut self, _event_loop: &ActiveEventLoop) {
-        if let Some(ref window) = self.window {
+
+        if !is_redraw
+            && !is_close
+            && let Some(window) = &self.window
+        {
             window.request_redraw();
         }
+    }
+
+    fn about_to_wait(&mut self, _event_loop: &ActiveEventLoop) {
+        if self.continuous_rendering
+            && let Some(window) = &self.window
+        {
+            window.request_redraw();
+        }
+    }
+
+    fn suspended(&mut self, _event_loop: &ActiveEventLoop) {
+        self.canvas = None;
+        self.renderer = None;
+        self.window = None;
+        self.texture_manager = Arc::new(Mutex::new(ResourceManager::new()));
     }
 }
 
@@ -198,22 +197,93 @@ impl Application {
     pub fn new(window_attributes: WindowAttributes) -> Self {
         Self {
             window: None,
-            window_attributes: Some(window_attributes),
+            window_attributes,
             renderer: None,
             time: Time::new(),
             input: Arc::new(Mutex::new(Input::default())),
             canvas: None,
             texture_manager: Arc::new(Mutex::new(ResourceManager::new())),
+            update_callback: Box::new(|_, _, _| Ok(())),
+            clear_color: Color::from_rgb(30, 30, 34),
+            continuous_rendering: false,
+            fatal_error: None,
         }
     }
 
-    pub fn update(&mut self) {
+    pub fn set_update_callback(
+        &mut self,
+        callback: impl FnMut(&mut Canvas, &Input, f64) -> anyhow::Result<()> + 'static,
+    ) {
+        self.update_callback = Box::new(callback);
+    }
+
+    pub fn set_clear_color(&mut self, color: Color) {
+        self.clear_color = color;
+    }
+
+    pub fn set_continuous_rendering(&mut self, enabled: bool) {
+        self.continuous_rendering = enabled;
+    }
+
+    pub fn input(&self) -> Arc<Mutex<Input>> {
+        self.input.clone()
+    }
+
+    pub fn canvas(&mut self) -> Option<&mut Canvas> {
+        self.canvas.as_mut()
+    }
+
+    pub fn renderer(&self) -> Option<Arc<Mutex<Renderer>>> {
+        self.renderer.clone()
+    }
+
+    pub fn window(&self) -> Option<&Window> {
+        self.window.as_deref()
+    }
+
+    pub(crate) fn continuous_rendering(&self) -> bool {
+        self.continuous_rendering
+    }
+
+    pub(crate) fn take_fatal_error(&mut self) -> Option<anyhow::Error> {
+        self.fatal_error.take()
+    }
+
+    fn initialize(&mut self, event_loop: &ActiveEventLoop) -> anyhow::Result<()> {
+        let window = Arc::new(
+            event_loop
+                .create_window(self.window_attributes.clone())
+                .context("creating window")?,
+        );
+        window.set_ime_allowed(true);
+
+        let renderer = Arc::new(Mutex::new(
+            pollster::block_on(Renderer::new(window.clone(), self.texture_manager.clone()))
+                .context("creating renderer")?,
+        ));
+
+        self.canvas = Some(Canvas::new(renderer.clone()));
+        self.renderer = Some(renderer);
+        self.window = Some(window.clone());
+        window.request_redraw();
+        Ok(())
+    }
+
+    fn update(&mut self) -> anyhow::Result<()> {
         self.time.update();
 
-        if let Some(ref renderer) = self.renderer {
-            let mut renderer = renderer.lock().unwrap();
-            renderer.update_camera_behavior(&self.input.lock().unwrap());
-            renderer.render(&Color::from_rgb(30, 30, 34)).unwrap();
+        let delta_time = self.time.delta_time();
+        if let Some(canvas) = self.canvas.as_mut() {
+            let input = self.input.lock().unwrap();
+            (self.update_callback)(canvas, &input, delta_time)?;
+
+            if let Some(renderer) = &self.renderer {
+                let mut renderer = renderer.lock().unwrap();
+                renderer.update_camera_behavior(&input);
+                renderer.render(&self.clear_color)?;
+            }
         }
+
+        Ok(())
     }
 }

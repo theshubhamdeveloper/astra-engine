@@ -1,7 +1,7 @@
-use crate::engine::text::textbuffer::TextLayout;
-use crate::engine::{
-    draw_command::DrawCommand, paint::Paint, renderer::Renderer, shapes::Rect, transform::Transform,
-};
+use crate::draw_command::DrawCommand;
+use crate::renderer::Renderer;
+use crate::text::textbuffer::TextLayout;
+use crate::{paint::Paint, shapes::Rect, transform::Transform};
 use std::sync::{Arc, Mutex};
 
 pub struct Canvas {

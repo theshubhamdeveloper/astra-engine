@@ -1,16 +1,16 @@
-use crate::engine::Color;
-use crate::engine::texture_atlas::TextureAtlas;
+use crate::texture_atlas::TextureAtlas;
 use crate::{
-    engine::batch::Batch,
-    engine::buffer::GpuBuffer,
-    engine::camera::Camera,
-    engine::draw_command::DrawCommand,
-    engine::input::Input,
-    engine::render_pipeline::RenderPipeline,
-    engine::resource_manager::{Handle, ResourceManager},
-    engine::text::textbuffer::TextLayout,
-    engine::texture::GpuTexture,
-    engine::vertex::Vertex,
+    Color,
+    batch::Batch,
+    buffer::GpuBuffer,
+    camera::Camera,
+    draw_command::DrawCommand,
+    input::Input,
+    render_pipeline::RenderPipeline,
+    resource_manager::{Handle, ResourceManager},
+    text::textbuffer::TextLayout,
+    texture::GpuTexture,
+    vertex::Vertex,
 };
 use glam::Vec2;
 use std::ops::Range;
@@ -140,7 +140,7 @@ impl Renderer {
             .insert(GpuTexture::from_bytes(
                 &device,
                 &queue,
-                include_bytes!("../../assets/images/dummy.png"),
+                include_bytes!("../assets/images/dummy.png"),
                 "dummy.png",
                 &texture_bind_group_layout,
             )?);
@@ -169,7 +169,7 @@ impl Renderer {
         let render_pipeline = RenderPipeline::new(
             &device,
             &format,
-            wgpu::include_wgsl!("../../assets/shaders/shader.wgsl"),
+            wgpu::include_wgsl!("../assets/shaders/shader.wgsl"),
             &texture_bind_group_layout,
             &camera_bind_group_layout,
         );
