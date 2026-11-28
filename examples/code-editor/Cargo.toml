@@ -1,0 +1,8 @@
+[package]
+name = "code-editor"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+astra-engine = { path = "../.." }
+anyhow = "1.0.104"
