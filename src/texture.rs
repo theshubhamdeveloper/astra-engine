@@ -136,17 +136,10 @@ impl GpuTexture {
     pub fn update_rgba8(
         &self,
         queue: &wgpu::Queue,
-        width: u32,
-        height: u32,
         rgba: &[u8],
     ) -> Result<()> {
-        if width != self.width || height != self.height {
-            bail!(
-                "texture size mismatch: expected {}x{}, got {width}x{height}",
-                self.width,
-                self.height
-            );
-        }
+        let width = self.width;
+        let height = self.height;
         if width == 0 || height == 0 {
             bail!("texture dimensions must be non-zero");
         }

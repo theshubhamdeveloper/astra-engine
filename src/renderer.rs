@@ -487,7 +487,7 @@ impl Renderer {
             .get_mut(handle)
             .ok_or_else(|| anyhow::anyhow!("GPU texture handle for atlas is no longer valid"))?;
 
-        texture.update_rgba8(&self.queue, atlas.width(), atlas.height(), atlas.pixels())
+        texture.update_rgba8(&self.queue, atlas.pixels())
     }
 
     pub fn render(&mut self, clear: &Color) -> anyhow::Result<()> {
