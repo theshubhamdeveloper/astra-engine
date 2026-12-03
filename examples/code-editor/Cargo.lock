@@ -120,6 +120,7 @@ dependencies = [
  "glam",
  "image",
  "pollster",
+ "slotmap",
  "swash",
  "wgpu",
  "winit",

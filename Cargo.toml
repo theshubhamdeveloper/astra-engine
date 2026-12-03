@@ -20,3 +20,4 @@ image = {
     features = ["png", "jpeg"]
 }
 swash = "0.2.10"
+slotmap = "1"
